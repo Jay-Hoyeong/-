@@ -1,0 +1,128 @@
+:root {
+  --bg: #0b1021;
+  --panel: #141a33;
+  --text: #f6f7fb;
+  --muted: #a7afc8;
+  --accent: #4ad8ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1a234b, var(--bg));
+  color: var(--text);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.game-layout {
+  width: min(980px, 100%);
+  display: grid;
+  grid-template-columns: minmax(230px, 280px) auto minmax(190px, 220px);
+  gap: 20px;
+  align-items: start;
+}
+
+.panel {
+  background: color-mix(in srgb, var(--panel) 84%, #000);
+  border: 1px solid #263056;
+  border-radius: 14px;
+  padding: 16px;
+  box-shadow: 0 16px 30px rgb(0 0 0 / 0.25);
+}
+
+.panel h1,
+.panel h2 {
+  margin: 0 0 10px;
+}
+
+.panel p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  line-height: 1.45;
+  font-size: 0.92rem;
+}
+
+.stats {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.stats div {
+  background: #0c1229;
+  border-radius: 10px;
+  padding: 10px;
+  border: 1px solid #27325f;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.stats span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stats strong {
+  font-size: 1.25rem;
+}
+
+button {
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), #79ffca);
+  color: #10213c;
+  font-weight: 700;
+  padding: 10px;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.08);
+}
+
+#status {
+  min-height: 1.2em;
+  margin-top: 10px;
+}
+
+.board-wrap {
+  background: #0a1023;
+  border: 2px solid #25315b;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 20px 36px rgb(0 0 0 / 0.35);
+}
+
+canvas {
+  display: block;
+}
+
+#board {
+  width: min(60vw, 420px);
+  max-width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+#next {
+  margin: 10px auto 0;
+}
+
+@media (max-width: 920px) {
+  .game-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .board-wrap {
+    justify-self: center;
+  }
+}
